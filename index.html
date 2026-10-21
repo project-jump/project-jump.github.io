@@ -56,7 +56,7 @@
     <li><strong>Use Unreal Engine 5.8.</strong> Asked to rebuild modules? Say <strong>No</strong>: wrong version. <a href="#need">More</a></li>
     <li><strong>Keep everything in your map's plugin folder</strong> (<strong>YourPluginName Content</strong> in the Content Browser). Fab and Megascans imports get moved there for you when you package. <a href="#layout">More</a></li>
     <li><strong>Never rename your plugin.</strong> Leaderboards and the Workshop use its name.</li>
-    <li><strong>Give everything players jump on box or convex collision.</strong> With "complex as simple" collision or BSP brushes, players can get stuck on edges and walls. <a href="#movement">More</a></li>
+    <li><strong>Give everything players jump on box, convex or "complex as simple" collision.</strong> With sphere or capsule collision, or BSP brushes, players can get stuck on edges and walls. <a href="#movement">More</a></li>
     <li><strong>Add a Player Start</strong>, plus a Start and a Finish timer zone. <a href="#timer">More</a></li>
     <li><strong>Test with Play in the editor as you build.</strong> When the map is finished, package it with <code>Tools\PackageMod.cmd</code> and give it a final check in the game from Steam. <a href="#package">More</a></li>
   </ol>
@@ -100,7 +100,7 @@
     <li><div><h3>Show it in the Content Browser</h3><p>Content Browser (<strong>Window → Content Browser</strong>) → <strong>Settings</strong> (top right) → tick <strong>Show Plugin Content</strong>. Right-click <strong>YourPluginName Content</strong> in the folder tree → <strong>New Folder</strong> → <code>Maps</code>.</p></div></li>
     <li><div><h3>Make the level</h3><p><strong>File → New Level → Basic</strong> (floor, light, sky) or <strong>Empty Level</strong>. Then <strong>File → Save Current Level As...</strong> into <strong>YourPluginName Content → Maps</strong>, named <code>YourMapName</code>. Don't reuse a shipped map's name (<code>Aquatic</code>, <code>JumpLevel2</code>, <code>Tutorial</code>, <code>MainMenu</code>).</p></div></li>
     <li><div><h3>Add a Player Start</h3><p><strong>Window → Place Actors</strong>, search "Player Start", drag it onto your floor and rotate it to face where players should look. No Player Start, no spawn.</p></div></li>
-    <li><div><h3>Build</h3><p>Add geometry, with <strong>box collision on everything players jump on</strong> (section 4). Import and create assets with <strong>YourPluginName Content</strong> selected, so they land in your plugin folder.</p>
+    <li><div><h3>Build</h3><p>Add geometry, with <strong>box, convex or complex-as-simple collision on everything players jump on</strong> (section 4). Import and create assets with <strong>YourPluginName Content</strong> selected, so they land in your plugin folder.</p>
       <p><strong>Fab and Megascans</strong> always import into the kit's <code>Content</code> instead. Leave them there: the package step moves them for you.</p>
       <details><summary>How the automatic move works</summary>
         <ul>
@@ -119,7 +119,7 @@
     <h3>Before you publish</h3>
     <ul class="checklist">
       <li>Player Start (step 3.5)</li>
-      <li>Box or convex collision on everything players jump on (<a href="#movement">4</a>)</li>
+      <li>Box, convex or complex-as-simple collision on everything players jump on (<a href="#movement">4</a>)</li>
       <li>A Start and a Finish timer zone (<a href="#timer">5</a>)</li>
       <li>Map card with a thumbnail and a difficulty per route (<a href="#card">5</a>)</li>
       <li>Packaged and played in the real game (<a href="#package">7</a>)</li>
@@ -130,8 +130,8 @@
 
 <section id="movement">
   <h2><span class="n">4</span>Building for the movement</h2>
-  <p class="short"><span class="tag">In short</span>Anything players stand on, jump from or bounce off needs <strong>box or convex-hull collision</strong>.</p>
-  <p>The movement uses classic jump-map physics. At load it turns box and convex collision into movement brushes, where bounces and elevators work as intended and lineups repeat. Anything else falls back to engine collision, which plays worse.</p>
+  <p class="short"><span class="tag">In short</span>Anything players stand on, jump from or bounce off needs <strong>box, convex or complex-as-simple collision</strong>.</p>
+  <p>The movement uses classic jump-map physics. At load it turns box and convex collision into movement brushes, where bounces and elevators work as intended and lineups repeat. Meshes set to complex as simple are converted too: their flat parts become brushes and their smooth curves become curved-surface collision. Anything else falls back to engine collision, which plays worse.</p>
 
   <h3 id="collision">Collision</h3>
   <div class="tablewrap"><table>
@@ -139,26 +139,29 @@
     <tbody>
       <tr><td><span class="yes">✓</span> Box (any rotation: ramps, 45° sections), convex hull</td><td>Brush. Clean; bounces and elevators work.</td></tr>
       <tr><td><span class="yes">✓</span> Blocking Volume</td><td>Brush (each convex piece). Good for invisible walls and smoothed-out bounces.</td></tr>
+      <tr><td><span class="yes">✓</span> Per-triangle ("Use Complex Collision As Simple")</td><td>Converted at load. Flat parts become brushes: bounces and elevators work. Smooth curves (slides, rounded ramps) and finely detailed models (most edges under 4 units) become curved-surface collision: smooth to slide and bounce on, no elevators.</td></tr>
       <tr><td><span class="meh">~</span> Sphere, capsule</td><td>Engine collision for the <em>whole</em> mesh. Fine for props; no elevators.</td></tr>
-      <tr><td><span class="no">✗</span> Per-triangle ("complex as simple"), geometry brushes (BSP)</td><td>Engine collision. Players catch on edges and stick to walls.</td></tr>
+      <tr><td><span class="no">✗</span> Geometry brushes (BSP)</td><td>Engine collision. Players catch on edges and stick to walls.</td></tr>
     </tbody>
   </table></div>
   <p>A single sphere or capsule puts the whole mesh on engine collision, so keep curved shapes for props nobody jumps on.</p>
+  <p><strong>Boxes or complex as simple?</strong> Both play right. Boxes are exact: the brush is the box you drew. Complex as simple saves you the boxes: the brushes are built from the mesh's own triangles, which matches what players see on solid meshes. Cube-grid and Modeling Mode meshes, which usually come with per-triangle collision, work as they are. Spline meshes (roads, rails) work too: the collision bends with the spline. If one converted surface still plays wrong, give that mesh boxes.</p>
   <p><strong>To see collision</strong>, turn on <strong>Show → Collision</strong> in the viewport. It draws the collision on every mesh.</p>
-  <p><strong>To fix a mesh's collision:</strong></p>
+  <p><strong>To use complex as simple:</strong> double-click the mesh in the Content Browser, and in its Details panel set <strong>Collision Complexity</strong> to <strong>Use Complex Collision As Simple</strong>.</p>
+  <p><strong>To give a mesh boxes instead:</strong></p>
   <ol>
     <li>Double-click the mesh in the Content Browser to open it.</li>
     <li>Click <strong>Collision → Remove Collision</strong>.</li>
     <li>Click <strong>Collision → Add Box Simplified Collision</strong>, or a convex collision for angled shapes. If the shape isn't a single box (an L-shaped ledge, say), add several boxes to cover it.</li>
-    <li>In the mesh's Details panel, make sure <strong>Collision Complexity</strong> isn't set to <strong>Use Complex Collision As Simple</strong>.</li>
+    <li>In the mesh's Details panel, make sure <strong>Collision Complexity</strong> isn't set to <strong>Use Complex Collision As Simple</strong>: with it, the boxes are ignored.</li>
   </ol>
-  <p><strong>Built it from geometry brushes (BSP)?</strong> Select the brush, click <strong>Brush Settings → Create Static Mesh</strong>, then fix the new mesh as above.</p>
-  <p>Cube-grid and Modeling Mode meshes often get per-triangle collision: players catch on a flat wall mid-air and "surf" along it instead of dropping.</p>
+  <p><strong>Built it from geometry brushes (BSP)?</strong> Select the brush, click <strong>Brush Settings → Create Static Mesh</strong>, then give the new mesh boxes or set it to complex as simple, as above.</p>
   <details><summary>Check what the movement made of your map (CmWorld log)</summary>
     <p>Play, open the Output Log and filter on <code>CmWorld</code>:</p>
     <ul>
       <li>each converted mesh or volume with angled faces: its brush count and where it is;</li>
-      <li>each skipped mesh, and why ("complex-as-simple", "sphere/capsule collision", "not convex"). Skipped means engine collision;</li>
+      <li>each complex-as-simple mesh: its triangle count and whether it became <code>brushes</code> or <code>triangle collision</code> (curved-surface collision), then one line totalling them, with how many faces sat in smooth bends;</li>
+      <li>each skipped mesh, and why ("sphere/capsule collision", "not convex"). Skipped means engine collision;</li>
       <li>one line counting the Blocking Volumes.</li>
     </ul>
   </details>
@@ -194,6 +197,7 @@
 
   <h3>Performance</h3>
   <p>Frame rate never changes the physics (it runs at a fixed rate), but players want high FPS. <code>stat fps</code> in the console shows your cost. The game uses Lumen; big landscapes with foliage are where frames go.</p>
+  <p>Map size doesn't cost frames in the movement: it only checks the collision near the player, so tens of thousands of brushes are fine. Converting complex-as-simple meshes adds a second or two to loading on a big map.</p>
 </section>
 
 <section id="timer">
@@ -235,7 +239,7 @@
   <p>In the editor each sender draws an arrow to its receiver, and both show their ID. Red text means a sender with no receiver, or two receivers with the same ID.</p>
 
   <h3 id="card">The map card</h3>
-  <p>In-game, the menu shows each map as a card: picture, name, gamemode, difficulty. The loading screen shows the same picture, title, author and routes while your map loads. Without one, yours gets a coloured placeholder and no difficulty or gamemode.</p>
+  <p>In-game, the menu shows each map as a card: picture, name, gamemode, difficulty. The loading screen shows the same picture, title, author and routes while your map loads, and the pause menu's STATUS page shows the picture and lists every route with its number and leaderboard. Without one, yours gets a coloured placeholder and no difficulty or gamemode.</p>
   <ol>
     <li>In the Content Browser, open the folder your level is in (<strong>YourPluginName Content → Maps</strong>). Right-click → <strong>Data Asset</strong> → <strong>JumperMapInfo</strong>.</li>
     <li>Name it exactly your level's name plus <code>_Info</code>: <code>YourMapName_Info</code>. The game only finds it with that name, next to the level.</li>
@@ -344,7 +348,7 @@ On Component Begin Overlap (Box)
   <details><summary>Allowed, but limited</summary>
     <ul>
       <li>Normal nodes done to the player (Destroy Actor, Set Actor Hidden In Game, Set Life Span...) are skipped. Camera shakes and fades work.</li>
-      <li><strong>Execute Console Command</strong> sets how your map looks: lighting, shadows, Lumen, sky, fog, clouds, water, translucency, post-processing, foliage and grass, to a number. Sky and weather packs (Ultra Dynamic Sky and others) work as in the editor. The player's own settings (upscaling, anti-aliasing, motion blur, quality presets), sound and effects switches, and debug or file settings are ignored. Everything resets when your map ends.</li>
+      <li><strong>Execute Console Command</strong> sets how your map looks: lighting, shadows, Lumen, sky, fog, clouds, water, translucency, post-processing, foliage and grass, to a number. Sky and weather packs (Ultra Dynamic Sky and others) work as in the editor. Sound and effects switches, and debug or file settings, are ignored. The player's GRAPHICS settings come first: the lighting method (Lumen or not), reflections, shadow type, texture filtering, upscaling, anti-aliasing, motion blur and quality presets are always theirs, and so are ambient occlusion, volumetric fog, bloom, lens flares, depth of field and chromatic aberration once they've changed them. A post-process volume can't turn Lumen back on for a player who turned it off. Everything resets when your map ends.</li>
       <li><strong>Load Asset</strong> works for your content and the game's.</li>
       <li>Blueprints can react to keys, but the game's controls come first. In the game, <kbd>Esc</kbd> always opens the menu.</li>
       <li>"Run on Server" events do nothing; "Multicast" and "Run on Owning Client" work.</li>
@@ -452,9 +456,9 @@ one for people who hate themselves.</code></pre>
 
   <h3>Playing in the editor</h3>
   <dl class="trouble">
-    <div><dt>The player falls through my floor</dt><dd>No simple collision, or it's per-triangle ("Use Complex as Simple"). Add a box (<a href="#collision">section 4</a>).</dd></div>
-    <div><dt>The player sticks to a flat wall and slides along it</dt><dd>The wall isn't a brush (per-triangle cube-grid mesh, or a geometry brush). See the <a href="#collision">collision table</a>; the <code>CmWorld</code> log names the culprits.</dd></div>
-    <div><dt>Elevators or bounces feel wrong on one platform</dt><dd>Its collision isn't a brush (per-triangle, or a sphere/capsule somewhere on the mesh). Check its <code>CmWorld</code> line.</dd></div>
+    <div><dt>The player falls through my floor</dt><dd>The mesh has no simple collision and isn't set to complex as simple. Add a box, or set <strong>Collision Complexity</strong> to <strong>Use Complex Collision As Simple</strong> (<a href="#collision">section 4</a>).</dd></div>
+    <div><dt>The player sticks to a flat wall and slides along it</dt><dd>The wall is on engine collision (a geometry brush, or a sphere/capsule somewhere on the mesh). See the <a href="#collision">collision table</a>; the <code>CmWorld</code> log names the culprits.</dd></div>
+    <div><dt>Elevators or bounces feel wrong on one platform</dt><dd>Its collision isn't a brush: a sphere/capsule somewhere on the mesh, or a complex-as-simple mesh that became curved-surface collision (curves and detailed models have no elevators). Check its <code>CmWorld</code> line, and give it boxes for exact brushes.</dd></div>
     <div><dt>My packaged map or a Workshop map isn't in the editor</dt><dd>Expected: packaged maps only load in the game (<a href="#package">section 7</a>).</dd></div>
   </dl>
 
