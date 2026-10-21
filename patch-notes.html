@@ -21,9 +21,82 @@
 </header>
 
 <!-- New releases go above this one: copy the article, change the version and the ids. -->
+<article class="release" id="v0.4.0">
+  <div class="release-head"><h2>Version 0.4.0</h2><span class="badge">Latest</span></div>
+  <p class="note">Version 0.4.0 is live. Please restart Steam if you don't see the update.</p>
+  <nav class="cats" aria-label="0.4.0 sections">
+    <a href="#v0.4.0-clips">Clips</a><a href="#v0.4.0-status">Status page</a><a href="#v0.4.0-settings">Settings</a><a href="#v0.4.0-graphics">Graphics</a><a href="#v0.4.0-crosshair">Crosshair</a><a href="#v0.4.0-hud">HUD</a><a href="#v0.4.0-collision">Collision</a><a href="#v0.4.0-maps">Custom maps</a>
+  </nav>
+
+  <h3 id="v0.4.0-clips">Clips</h3>
+  <ul>
+    <li>New: clips. Did something worth keeping? Press F8 and the game keeps the last 60 seconds of your play, so you never have to know in advance</li>
+    <li>Choose 60, 120 or 180 seconds on the new CLIPS page in the pause menu, which also has a CLIP THE LAST 60 S button</li>
+    <li>MY CLIPS lists your clips for the map you're on: watch, rename, delete, or trim one down to the part that matters before you share it (SET START / SET END, or [ and ], then SAVE TRIM)</li>
+    <li>Share a clip and it goes on the map's clip boards: TOP, NEW and FRIENDS, with up and down votes. Shared clips stay in the game; they don't show on the Workshop page</li>
+    <li>A clip with practice, tools, elevators or noclip in it is tagged as such, so everyone can see how it was done</li>
+  </ul>
+
+  <h3 id="v0.4.0-status">Status page</h3>
+  <ul>
+    <li>The pause menu's STATUS page is new: your run on one side, the map and every one of its routes on the other</li>
+    <li>Your run shows what it would count as, your saves, loads and rockets, and whether it can still be kept; after a finish, your time against your best, with WATCH IT and RUN AGAIN</li>
+    <li>Each route shows its rating, your best, the record, your rank, a top-five board (GLOBAL or FRIENDS) and buttons to watch the record or your best</li>
+    <li>THIS MAP shows the picture, the Workshop rating, how hard its routes are, and your tries, finishes and time on the map this session</li>
+  </ul>
+
+  <h3 id="v0.4.0-settings">Settings</h3>
+  <ul>
+    <li>Settings are redone: one line per setting, changed in place, with the one under the cursor explained on the right, every option spelled out</li>
+    <li>Keys: up and down to move, left and right to change, R to reset, Q and E for tabs, / to search every tab, Ctrl+Z to undo</li>
+    <li>Window mode and resolution wait for APPLY, then ask to be kept, and go back on their own after 10 seconds if you don't</li>
+    <li>Binds: pick a pmove rate from the tiles, or type your own</li>
+  </ul>
+
+  <h3 id="v0.4.0-graphics">Graphics</h3>
+  <ul>
+    <li>One quality preset (LOW to EPIC) now sets everything; change any single setting and the preset reads CUSTOM</li>
+    <li>New settings: global illumination (off, screen space, Lumen, Lumen high, Lumen epic), reflections, shadow type, ambient occlusion, volumetric fog, bloom, lens flares, depth of field, chromatic aberration, sharpening, brightness and texture filtering</li>
+    <li>Hold Space (or HOLD TO PEEK) on the GRAPHICS tab to hide the menu and see the change</li>
+    <li>DETECT, at the top of GRAPHICS, now tries each preset on the map you're on and keeps the best one that holds 120 FPS. Run it from the pause menu on a real map. Press any key to stop it</li>
+    <li>Your graphics settings now always win over a map's: a map can no longer turn Lumen or effects back on after you've turned them off</li>
+    <li>Fixed the game sometimes starting at a different quality than the menu showed</li>
+  </ul>
+
+  <h3 id="v0.4.0-crosshair">Crosshair</h3>
+  <ul>
+    <li>New crosshair editor on the HUD tab: presets, shapes, any colour (pick from a bar or type a hex code), sizes, outline and dynamic</li>
+    <li>A zoomed preview shows it over a bright sky, a light wall, darkness or the map you're on</li>
+    <li>SHARE copies your crosshair as a code; PASTE uses one a friend sent you</li>
+  </ul>
+
+  <h3 id="v0.4.0-hud">HUD</h3>
+  <ul>
+    <li>New HUD item: coordinates, showing where your feet are and which way you face. It counts as NORMAL, like the speedometer</li>
+    <li>New HUD item: cardinal lines, running north-south (lime) and east-west (white) through your feet, with a tick every 64 units, for lining up jumps. They count as TOOLS</li>
+    <li>Every HUD item now decides your run's category, not only the speedometer and the PMOVE wheel</li>
+  </ul>
+
+  <h3 id="v0.4.0-collision">Collision</h3>
+  <ul>
+    <li>Maps built from meshes with per-triangle collision now play like box-built maps: bounces, elevators and slides work, and you no longer catch on walls or surf along them</li>
+    <li>Fixed frame drops on very large maps, where the bigger the map, the lower the FPS went</li>
+    <li>Fixed the game dropping to 1 FPS when stuck inside a detailed mesh after noclip</li>
+    <li>Fixed getting caught again and again while sliding down an angled wall on big maps (stuck, fall, stuck)</li>
+  </ul>
+
+  <h3 id="v0.4.0-maps">Custom maps</h3>
+  <ul>
+    <li>Meshes set to "Use Complex Collision As Simple" are converted at load: flat parts become brushes, curves become smooth curved surfaces. No more rebuilding meshes as boxes; see the mapping guide</li>
+    <li>Spline meshes (roads, rails) collide along their bend</li>
+    <li>Map size no longer costs frames: tens of thousands of brushes are fine</li>
+    <li>A player's graphics settings come before your map's console commands; the mapping guide lists which ones</li>
+    <li>Your routes and their ratings show on the pause menu's STATUS page</li>
+  </ul>
+</article>
+
 <article class="release" id="v0.3.4">
-  <div class="release-head"><h2>Version 0.3.4</h2><span class="badge">Latest</span></div>
-  <p class="note">Version 0.3.4 is live. Please restart Steam if you don't see the update.</p>
+  <div class="release-head"><h2>Version 0.3.4</h2></div>
   <nav class="cats" aria-label="0.3.4 sections">
     <a href="#v0.3.4-movement">Movement</a><a href="#v0.3.4-runs">Runs</a><a href="#v0.3.4-multiplayer">Multiplayer</a><a href="#v0.3.4-hud">HUD &amp; menus</a><a href="#v0.3.4-steam">Steam</a><a href="#v0.3.4-maps">Custom maps</a>
   </nav>
