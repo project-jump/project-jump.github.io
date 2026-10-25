@@ -23,7 +23,7 @@
 <!-- New releases go above this one: copy the article, change the version and the ids. -->
 <article class="release" id="v0.5.0">
   <div class="release-head"><h2>Version 0.5.0</h2><span class="badge">Latest</span></div>
-  <p class="note">Version 0.5.0 is live. Please restart Steam if you don't see the update.</p>
+  <p class="note">Version 0.5.0 is live, with its hotfix. Please restart Steam if you don't see the update.</p>
   <nav class="cats" aria-label="0.5.0 sections">
     <a href="#v0.5.0-deagle">Deagle</a><a href="#v0.5.0-climbing">Ladders &amp; mantling</a><a href="#v0.5.0-weapons">Weapons</a><a href="#v0.5.0-sound">Sound</a><a href="#v0.5.0-body">Player bodies</a><a href="#v0.5.0-runs">Runs &amp; practice</a><a href="#v0.5.0-replays">Replays &amp; spectating</a><a href="#v0.5.0-boards">Leaderboards</a><a href="#v0.5.0-mp">Multiplayer</a><a href="#v0.5.0-collision">Collision</a><a href="#v0.5.0-maps">Custom maps</a><a href="#v0.5.0-fixes">Fixes</a>
   </nav>
@@ -117,11 +117,12 @@
     <li>Maps that switch geometry on and off or stream levels now collide correctly</li>
     <li>Plugin names the game itself uses (Game, Engine, a plugin the game has) are refused; the kit's check tells you before you publish</li>
     <li>Level Sequences can't slow time any more (a Time Dilation track is refused): slow motion changed the movement and the run clock</li>
-    <li>New map kit 0.5.0: you need it for ladders and mantles</li>
+    <li>New map kit 0.5.0-hotfix: you need it for ladders and mantles</li>
   </ul>
 
   <h3 id="v0.5.0-fixes">Fixes</h3>
   <ul>
+    <li>Hotfix: the Deagle no longer flies off the screen when you aim at a low frame rate (it stayed gone until you left the map)</li>
     <li>Key binding: a double click or a held Enter no longer gets bound by mistake</li>
     <li>Number boxes keep the value you typed; sensitivity can be typed up to 100</li>
     <li>Esc in a clip rename backs out of the rename instead of closing the menu</li>
