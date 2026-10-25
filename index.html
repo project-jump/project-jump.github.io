@@ -95,7 +95,7 @@
   <ol class="steps">
     <li><div><h3>Open the kit</h3><p>Double-click <code>project_jump.uproject</code>. The first open takes a few minutes (shaders). Asked to rebuild modules? Say <strong>No</strong>: you have the wrong engine version.</p></div></li>
     <li><div><h3>Make your plugin (once)</h3><p><strong>Edit → Plugins → + Add</strong> (top left) → <strong>Content Only</strong>.</p>
-      <ul><li><strong>Plugin Name</strong>: letters and digits only, e.g. <code>YourPluginName</code>. <strong>It's permanent</strong>, and it has to be yours alone: the Workshop won't take a name another map already uses, so make it distinctive (<code>GemSkyBounce</code>, not <code>Sky</code>).</li><li><strong>Author</strong>: you. Leave the rest.</li></ul>
+      <ul><li><strong>Plugin Name</strong>: letters and digits only, e.g. <code>YourPluginName</code>. <strong>It's permanent</strong>, and it has to be yours alone: the Workshop won't take a name another map already uses, so make it distinctive (<code>GemSkyBounce</code>, not <code>Sky</code>). Names the game itself uses (<code>Game</code>, <code>Engine</code>, a plugin the game has) are refused.</li><li><strong>Author</strong>: you. Leave the rest.</li></ul>
       <p>Click <strong>Create Plugin</strong>. No restart needed.</p></div></li>
     <li><div><h3>Show it in the Content Browser</h3><p>Content Browser (<strong>Window → Content Browser</strong>) → <strong>Settings</strong> (top right) → tick <strong>Show Plugin Content</strong>. Right-click <strong>YourPluginName Content</strong> in the folder tree → <strong>New Folder</strong> → <code>Maps</code>.</p></div></li>
     <li><div><h3>Make the level</h3><p><strong>File → New Level → Basic</strong> (floor, light, sky) or <strong>Empty Level</strong>. Then <strong>File → Save Current Level As...</strong> into <strong>YourPluginName Content → Maps</strong>, named <code>YourMapName</code>. Don't reuse a shipped map's name (<code>Aquatic</code>, <code>JumpLevel2</code>, <code>Tutorial</code>, <code>MainMenu</code>).</p></div></li>
@@ -193,6 +193,33 @@
     <li>Duplicates (<kbd>Ctrl</kbd>+<kbd>D</kbd>, <kbd>Alt</kbd>+drag) keep the tag.</li>
     <li>Tagging a placed Blueprint makes all of it icy. For one piece, open the Blueprint, select that mesh in <strong>Components</strong> and add <code>Slick</code> to its <strong>Component Tags</strong>.</li>
     <li>Tag in the editor. Tags are read when the map loads, so a Blueprint adding one while playing won't reliably work.</li>
+  </ul>
+
+  <h3 id="ladder">Ladders</h3>
+  <p>Place Actors → search "Ladder" → drag a <strong>Jumper Ladder</strong> in. It's an orange box, invisible in the game and solid only to players (shots and the camera pass through it).</p>
+  <ol>
+    <li>Put it flush against your ladder mesh, covering the side players climb on.</li>
+    <li>Turn it so its thin side (<strong>Box Extent</strong> X) faces the way players come.</li>
+    <li>Make it as tall as the ladder: <strong>Box Extent</strong> Z is half the height, in cm. The default is a 3 m ladder 60 cm wide.</li>
+  </ol>
+  <ul>
+    <li>Players climb by walking into it while facing it. Looking up or down while holding forward climbs faster.</li>
+    <li>Strafing slides them along it and off the side. Jumping pushes them off, and they can't grab it again until they land.</li>
+    <li>The weapon goes away while climbing and comes back up after.</li>
+    <li>A mesh tagged <code>Ladder</code> (like <code>Slick</code> for <a href="#ice">ice</a>) climbs the same, so the mesh's own collision can be the ladder.</li>
+  </ul>
+
+  <h3 id="mantle">Ledges to climb (mantles)</h3>
+  <p>Players can climb onto a ledge, or vault over a low wall, by jumping while they face it. That only works where you put a <strong>Jumper Mantle</strong> (Place Actors → search "Mantle"): a box with no collision of its own that marks the ledge.</p>
+  <ol>
+    <li>Put it against the wall, just under the ledge, covering the part of the wall players climb from.</li>
+    <li>Keep it thin (the default is 4 cm), and turn it so its thin side faces the players. A player standing inside it can't mantle.</li>
+    <li>Set <strong>Kind</strong>. <strong>On</strong>: they climb up onto the ledge. <strong>Over</strong>: they vault over it and drop down the far side.</li>
+  </ol>
+  <ul>
+    <li>To mantle from standing, the ledge's top has to be 18 to 60 units above the floor (46 to 152 cm). A higher ledge can only be mantled mid-jump, once the player's feet are within 60 units of its top. The ledge also needs room for a crouched player on it. Without standing room, players climb up crouched.</li>
+    <li>An <strong>Over</strong> wall needs a clear 31 units (79 cm) beyond its top and an 18-unit (46 cm) drop on the far side. Without that, players climb onto the wall instead.</li>
+    <li>Players have to be standing (not crouched) right in front of the box, facing it within 60°. When they can mantle, the HUD shows <strong>PRESS SPACE TO MANTLE</strong> (with their own jump key), so Play and walk up to it to check.</li>
   </ul>
 
   <h3>Performance</h3>
@@ -340,7 +367,7 @@ On Component Begin Overlap (Box)
   <p>The game won't load a map whose Blueprints try to:</p>
   <ul>
     <li><strong>reach outside the game</strong>: files, websites, programs, downloads, video files (except your own, through <a href="#video">Map Video</a>), the microphone;</li>
-    <li><strong>take over the game</strong>: quit, load another level, kick or rename players, pause, slow time, save games;</li>
+    <li><strong>take over the game</strong>: quit, load another level, kick or rename players, pause, slow time (a Level Sequence with a <strong>Time Dilation</strong> track too), save games;</li>
     <li><strong>change player settings</strong>: language, controls, graphics, sound, mouse cursor, window;</li>
     <li><strong>find out who's playing</strong>: names, Steam IDs;</li>
     <li><strong>change the game</strong>: the player (except via Map Scripting), game mode, HUD, leaderboards, or timer zones while playing. A map can't bring its own player or game mode.</li>
