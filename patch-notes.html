@@ -21,9 +21,116 @@
 </header>
 
 <!-- New releases go above this one: copy the article, change the version and the ids. -->
+<article class="release" id="v0.5.0">
+  <div class="release-head"><h2>Version 0.5.0</h2><span class="badge">Latest</span></div>
+  <p class="note">Version 0.5.0 is live. Please restart Steam if you don't see the update.</p>
+  <nav class="cats" aria-label="0.5.0 sections">
+    <a href="#v0.5.0-deagle">Deagle</a><a href="#v0.5.0-climbing">Ladders &amp; mantling</a><a href="#v0.5.0-weapons">Weapons</a><a href="#v0.5.0-sound">Sound</a><a href="#v0.5.0-body">Player bodies</a><a href="#v0.5.0-runs">Runs &amp; practice</a><a href="#v0.5.0-replays">Replays &amp; spectating</a><a href="#v0.5.0-boards">Leaderboards</a><a href="#v0.5.0-mp">Multiplayer</a><a href="#v0.5.0-collision">Collision</a><a href="#v0.5.0-maps">Custom maps</a><a href="#v0.5.0-fixes">Fixes</a>
+  </nav>
+
+  <h3 id="v0.5.0-deagle">Deagle</h3>
+  <ul>
+    <li>New weapon: the Deagle, a pistol on key 1. The RPG moves to key 2 (an older setup keeps the RPG on 1, and the Deagle goes on 2)</li>
+    <li>It fires real shots with bullet holes and a muzzle flash, but never pushes you or counts as a rocket: shooting it doesn't change your run</li>
+    <li>Heavy recoil, a slide that locks back on the last round, and a reload when the magazine is empty. Bind a Reload key in CONTROLS (it's unbound by default: R restarts)</li>
+    <li>Aiming it slows your walk, least going forward and most going backward</li>
+    <li>Other players and replays see your shots</li>
+  </ul>
+
+  <h3 id="v0.5.0-climbing">Ladders &amp; mantling</h3>
+  <ul>
+    <li>New: ladders. Walk into one to climb it; look up or down while holding forward to climb faster, strafe to slide off the side, jump to push off</li>
+    <li>New: mantling. Jump while facing a ledge or a low wall to climb onto it or vault over it. Taller ledges can be mantled mid-jump</li>
+    <li>New HUD item: PRESS SPACE TO MANTLE (with your own jump key) shows when you can mantle. On by default; move it or turn it off on the HUD tab</li>
+    <li>Your weapon goes away while you climb and comes back up after</li>
+    <li>Both work only where a map has them, and custom maps can now add them</li>
+  </ul>
+
+  <h3 id="v0.5.0-weapons">Weapons</h3>
+  <ul>
+    <li>Weapons bob as you walk, in step with your footsteps; the RPG less, since it's heavy</li>
+    <li>Camera shake on firing, with a strength setting (GRAPHICS, Camera effects) and an RPG on/off switch (CONTROLS, RPG)</li>
+    <li>The RPG has new arms</li>
+    <li>Draw, put away, aim, fire and reload sounds for both weapons</li>
+  </ul>
+
+  <h3 id="v0.5.0-sound">Sound</h3>
+  <ul>
+    <li>Footsteps, paced by your speed, and other players' footsteps from where they are</li>
+    <li>Wind that builds with your speed while you're in the air</li>
+    <li>New ambient sound on Aquatic and JumpLevel2</li>
+  </ul>
+
+  <h3 id="v0.5.0-body">Player bodies</h3>
+  <ul>
+    <li>Other players hold the Deagle like a pistol, and draw, put away, sprint with, reload and recoil their weapons</li>
+    <li>Other players climb ladders and mantle, hands on the rungs and the ledge</li>
+  </ul>
+
+  <h3 id="v0.5.0-runs">Runs &amp; practice</h3>
+  <ul>
+    <li>Practice mode is now an exact pause: leaving it gives back your speed, jump, stance and weapon as they were. It used to stop you dead in mid-air with a freshly reloaded launcher</li>
+    <li>Saves are made exactly where you are. A save on the move, or on a stair, could sit behind you or inside the step</li>
+    <li>The start, the finish and teleporters are checked on every movement step instead of every frame: capping your frame rate no longer starts the clock late, and a thin finish can't be flown through</li>
+    <li>Walking back into the start box mid-run with a save puts you on the save and counts as a load</li>
+    <li>Turning a HUD item on and off in the menu during a run now counts for the run's category</li>
+    <li>A run played in slowed-down time finishes as NOT COUNTED</li>
+    <li>Kept runs: resuming one keeps its clock exact, a Steam save that fails can no longer lose the copy before it, and a run that can't be read says why and can be deleted</li>
+  </ul>
+
+  <h3 id="v0.5.0-replays">Replays &amp; spectating</h3>
+  <ul>
+    <li>Replays follow the runner's crouching, and the view no longer dips or pops on a stance change</li>
+    <li>Teleports cut cleanly in replays instead of sliding across</li>
+    <li>Esc while spectating opens the menu, with STOP SPECTATING next to RESUME</li>
+    <li>Old run recordings are tidied up once a session: the newest 100, everything from the last 30 days, and every one a leaderboard uses are always kept</li>
+  </ul>
+
+  <h3 id="v0.5.0-boards">Leaderboards</h3>
+  <ul>
+    <li>A finish uploads only when it beats your best on that board</li>
+    <li>An upload that can't go right away (offline, or Steam busy) waits and is retried, in the same session or the next</li>
+    <li>Recordings of very long runs now upload</li>
+  </ul>
+
+  <h3 id="v0.5.0-mp">Multiplayer</h3>
+  <ul>
+    <li>With three or more players, a vote needs at least two yes votes; a failed vote means a minute before that player can call another</li>
+    <li>Names are cleaned up and limited to 24 characters</li>
+    <li>Friends-only games take only the host's friends and the lobby's members</li>
+    <li>Fixed chat stopping after 300 lines, and the chat history going blank</li>
+    <li>Fixed the game freezing when Discord was slow to answer</li>
+  </ul>
+
+  <h3 id="v0.5.0-collision">Collision</h3>
+  <ul>
+    <li>Fences, signs and other one-sided meshes no longer block you from behind</li>
+    <li>Boxes set to No Collision in a mesh are no longer solid</li>
+    <li>Flat ceilings and undersides next to curves stay solid, like floors</li>
+    <li>Fixed small parts of converted meshes that collided with nothing</li>
+    <li>Geometry a map switches off or streams out no longer leaves invisible walls, and streamed-in parts collide properly</li>
+  </ul>
+
+  <h3 id="v0.5.0-maps">Custom maps</h3>
+  <ul>
+    <li>New actors: Jumper Ladder and Jumper Mantle. See the mapping guide for placing them and the mantle's height rules</li>
+    <li>Maps that switch geometry on and off or stream levels now collide correctly</li>
+    <li>Plugin names the game itself uses (Game, Engine, a plugin the game has) are refused; the kit's check tells you before you publish</li>
+    <li>Level Sequences can't slow time any more (a Time Dilation track is refused): slow motion changed the movement and the run clock</li>
+    <li>New map kit 0.5.0: you need it for ladders and mantles</li>
+  </ul>
+
+  <h3 id="v0.5.0-fixes">Fixes</h3>
+  <ul>
+    <li>Key binding: a double click or a held Enter no longer gets bound by mistake</li>
+    <li>Number boxes keep the value you typed; sensitivity can be typed up to 100</li>
+    <li>Esc in a clip rename backs out of the rename instead of closing the menu</li>
+    <li>M no longer opens the menu on top of whatever you've bound to it (Esc opens the menu)</li>
+  </ul>
+</article>
+
 <article class="release" id="v0.4.0">
-  <div class="release-head"><h2>Version 0.4.0</h2><span class="badge">Latest</span></div>
-  <p class="note">Version 0.4.0 is live. Please restart Steam if you don't see the update.</p>
+  <div class="release-head"><h2>Version 0.4.0</h2></div>
   <nav class="cats" aria-label="0.4.0 sections">
     <a href="#v0.4.0-clips">Clips</a><a href="#v0.4.0-status">Status page</a><a href="#v0.4.0-settings">Settings</a><a href="#v0.4.0-graphics">Graphics</a><a href="#v0.4.0-crosshair">Crosshair</a><a href="#v0.4.0-hud">HUD</a><a href="#v0.4.0-collision">Collision</a><a href="#v0.4.0-maps">Custom maps</a>
   </nav>
