@@ -21,9 +21,81 @@
 </header>
 
 <!-- New releases go above this one: copy the article, change the version and the ids. -->
+<article class="release" id="v0.5.2">
+  <div class="release-head"><h2>Version 0.5.2</h2><span class="badge">Latest</span></div>
+  <p class="note">Version 0.5.2 is live. Please restart Steam if you don't see the update.</p>
+  <nav class="cats" aria-label="0.5.2 sections">
+    <a href="#v0.5.2-director">Director</a><a href="#v0.5.2-replays">Replays &amp; spectating</a><a href="#v0.5.2-boards">Leaderboards</a><a href="#v0.5.2-hud">HUD</a><a href="#v0.5.2-settings">Settings</a><a href="#v0.5.2-mp">Multiplayer</a><a href="#v0.5.2-clips">Clips</a><a href="#v0.5.2-maps">Custom maps</a>
+  </nav>
+
+  <h3 id="v0.5.2-director">Director</h3>
+  <ul>
+    <li>New: the Director, a film mode for replays. Watch a replay and press DIRECTOR on its bar (single player only)</li>
+    <li>Key the camera on the timeline (K) and it glides from key to key. A key can point at the runner or the next bounce, travel with the runner, cut to the runner's own view, or slow the replay down or speed it up from there</li>
+    <li>Fly the camera with the right mouse button held and WASD, Q/E for down and up. The arrow keys tilt and zoom</li>
+    <li>To change a key, click its mark on the camera path or its diamond on the timeline, then fly to move it; the arrows and lens settings change it too</li>
+    <li>The lens: zoom, focus on the runner, a bounce or any spot you click, background blur from all sharp to dreamy, brightness, and the game's motion blur on or off. The runner's view and the free camera each keep their own settings</li>
+    <li>Pick which HUD items are in the film, and move and resize them for that film only. Your own HUD doesn't change</li>
+    <li>PREVIEW (H) hides the panel so you see the shot as it'll look</li>
+    <li>The timeline zooms in and out with the mouse wheel, like a video editor, so even an hour-long run can be scrubbed precisely</li>
+    <li>Export to MP4 or a PNG sequence: QUICK (1080p, 60 fps, your graphics), HIGH (1440p, 60 fps, Epic), CINEMATIC (4K, 24 fps, cinematic graphics), or any size and frame rate you set. MP4 goes up to 4K; PNG goes higher. Films go to Saved/Movies, and OPEN FOLDER takes you there when it's done</li>
+    <li>Your Director work is saved with each replay and is still there next time you open it</li>
+  </ul>
+
+  <h3 id="v0.5.2-replays">Replays &amp; spectating</h3>
+  <ul>
+    <li>You can watch a replay while spectating, and you go back to spectating after</li>
+    <li>Slow motion now slows the runner's animations and weapon too, not just their path</li>
+    <li>Fixed other players' bodies sprinting, wiggling or running in the air, in replays and in sessions. Brief ground touches mid-jump are ignored, and the run animation no longer plays too fast</li>
+    <li>Fixed the weapon kicking sideways on every load, which showed as the gun shaking in the air in practice clips</li>
+    <li>The FPS strip in the replay viewer shows the jump you're watching, instead of growing for the whole clip</li>
+    <li>Fixed the gun getting stuck in the sprint pose after skipping around the timeline</li>
+  </ul>
+
+  <h3 id="v0.5.2-boards">Leaderboards</h3>
+  <ul>
+    <li>Redesigned leaderboard. Routes are listed on the left, easiest first, with a find box on maps with many routes</li>
+    <li>The main board ranks everyone's fastest run on the left and their lowest RPG count on the right, from every category, with tags: NORM, VISUALS, HAX and ELE (hardcore has no tag)</li>
+    <li>ADVANCED shows each category on its own: HARDCORE, NORMAL or VISUALS, with a LEGIT / ELE-HAX switch</li>
+    <li>ELE-HAX has a lowest-RPG board too</li>
+    <li>TOOLS is now called VISUALS everywhere</li>
+    <li>Hover a run to see its details in the bar at the bottom</li>
+    <li>When a run's replay can't be downloaded, the board now says why instead of doing nothing</li>
+    <li>A new best's replay goes to Steam Cloud as a file of its own, so the replay on the board can't break while the new one uploads</li>
+  </ul>
+
+  <h3 id="v0.5.2-hud">HUD</h3>
+  <ul>
+    <li>New HUD item: Keys held. W A S D, jump, sprint and crouch light up while held, at the bottom of the screen. It's off by default (HUD tab). In replays it shows the runner's keys</li>
+    <li>The mantle hint's on/off switch now works, and it can be resized like everything else</li>
+  </ul>
+
+  <h3 id="v0.5.2-settings">Settings</h3>
+  <ul>
+    <li>Separate weapon FOV now has its own value for the RPG and for the Deagle (GRAPHICS, Display)</li>
+    <li>New: Gun position. Move the hands and gun forward or back, left or right, and up or down (GRAPHICS, Display). Aiming down the sights isn't affected</li>
+    <li>Lumen low is gone: it looked bad on every map. Lumen is high or epic now, and a hand-picked Lumen low becomes high</li>
+  </ul>
+
+  <h3 id="v0.5.2-mp">Multiplayer</h3>
+  <ul>
+    <li>Chat history carries over when the host leaves and a new host takes over</li>
+  </ul>
+
+  <h3 id="v0.5.2-clips">Clips</h3>
+  <ul>
+    <li>Fixed the clips boards sometimes staying on Fetching forever: a request Steam doesn't answer is tried again, then shows what went wrong</li>
+    <li>REFRESH no longer flickers, and the list stays up while it fetches</li>
+  </ul>
+
+  <h3 id="v0.5.2-maps">Custom maps</h3>
+  <ul>
+    <li>New map kit 0.5.2. Nothing changes for mapping, but everything in this update is in the kit too, so playing your map in the editor feels the same as the game</li>
+  </ul>
+</article>
+
 <article class="release" id="v0.5.1">
-  <div class="release-head"><h2>Version 0.5.1</h2><span class="badge">Latest</span></div>
-  <p class="note">Version 0.5.1 is live. Please restart Steam if you don't see the update.</p>
+  <div class="release-head"><h2>Version 0.5.1</h2></div>
   <nav class="cats" aria-label="0.5.1 sections">
     <a href="#v0.5.1-weapons">Weapons</a><a href="#v0.5.1-runs">Runs</a><a href="#v0.5.1-hud">HUD</a><a href="#v0.5.1-mp">Multiplayer</a><a href="#v0.5.1-maps">Custom maps</a>
   </nav>
