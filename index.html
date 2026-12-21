@@ -66,7 +66,7 @@
   <h2><span class="n">1</span>What you need</h2>
   <ul>
     <li><strong>Unreal Engine 5.8</strong> from the Epic Games Launcher (Library → Engine Versions → +). Any 5.8.x works; 5.7 or older won't open the kit.</li>
-    <li><strong>The kit</strong>, unzipped to a short path like <code>D:\JumperMapKit</code>. Not in OneDrive or any other synced folder.</li>
+    <li><strong>The kit</strong> (<a href="mapkitdl/">download the latest</a>, or MAP KIT on the game's main menu), unzipped to a short path like <code>D:\JumperMapKit</code>. Not in OneDrive or any other synced folder.</li>
     <li><strong>The game</strong> from Steam, to play your packaged map.</li>
   </ul>
 </section>
@@ -98,7 +98,7 @@
       <ul><li><strong>Plugin Name</strong>: letters and digits only, e.g. <code>YourPluginName</code>. <strong>It's permanent</strong>, and it has to be yours alone: the Workshop won't take a name another map already uses, so make it distinctive (<code>GemSkyBounce</code>, not <code>Sky</code>). Names the game itself uses (<code>Game</code>, <code>Engine</code>, a plugin the game has) are refused.</li><li><strong>Author</strong>: you. Leave the rest.</li></ul>
       <p>Click <strong>Create Plugin</strong>. No restart needed.</p></div></li>
     <li><div><h3>Show it in the Content Browser</h3><p>Content Browser (<strong>Window → Content Browser</strong>) → <strong>Settings</strong> (top right) → tick <strong>Show Plugin Content</strong>. Right-click <strong>YourPluginName Content</strong> in the folder tree → <strong>New Folder</strong> → <code>Maps</code>.</p></div></li>
-    <li><div><h3>Make the level</h3><p><strong>File → New Level → Basic</strong> (floor, light, sky) or <strong>Empty Level</strong>. Then <strong>File → Save Current Level As...</strong> into <strong>YourPluginName Content → Maps</strong>, named <code>YourMapName</code>. Don't reuse a shipped map's name (<code>Aquatic</code>, <code>JumpLevel2</code>, <code>Tutorial</code>, <code>MainMenu</code>).</p></div></li>
+    <li><div><h3>Make the level</h3><p><strong>File → New Level → Basic</strong> (floor, light, sky) or <strong>Empty Level</strong>. Then <strong>File → Save Current Level As...</strong> into <strong>YourPluginName Content → Maps</strong>, named <code>YourMapName</code>. Don't reuse a shipped map's name (<code>Aquatic</code>, <code>JumpLevel2</code>, <code>Tutorial</code>, <code>Tutorial_CJ</code>, <code>BuildWorld</code>, <code>MainMenu</code>).</p></div></li>
     <li><div><h3>Add a Player Start</h3><p><strong>Window → Place Actors</strong>, search "Player Start", drag it onto your floor and rotate it to face where players should look. No Player Start, no spawn.</p></div></li>
     <li><div><h3>Build</h3><p>Add geometry, with <strong>box, convex or complex-as-simple collision on everything players jump on</strong> (section 4). Import and create assets with <strong>YourPluginName Content</strong> selected, so they land in your plugin folder.</p>
       <p><strong>Fab and Megascans</strong> always import into the kit's <code>Content</code> instead. Leave them there: the package step moves them for you.</p>
@@ -115,6 +115,17 @@
     <li><div><h3>Play</h3><p>Press <strong>Play</strong> (▶). That's the real game: movement, HUD, saves, timer, RPG. <kbd>M</kbd> opens the pause menu (CONTROLS lists the binds), <kbd>~</kbd> the console, and <kbd>Esc</kbd> stops playing and returns to the editor. Save often (<kbd>Ctrl</kbd>+<kbd>S</kbd>).</p></div></li>
     <li><div><h3>Package it</h3><p>Double-click <code>Tools\PackageMod.cmd</code> (section 7). Your map appears in the game's map list.</p></div></li>
   </ol>
+
+  <h3 id="buildmap">Start from a BUILD map</h3>
+  <p>Made a course in the game's BUILD mode? Bring it into the kit instead of starting from an empty level. Make your plugin first (step 3.2), then use <strong>Tools → Import BUILD map</strong>:</p>
+  <ul>
+    <li>Pick a BUILD map found on this PC, or <strong>From a file…</strong> for a <code>.jbuild</code> someone sent you or that EXPORT made (<code>Documents\project_jump\Exported BUILD maps</code>).</li>
+    <li>Choose what comes with it (timer zones with their routes, teleporters, Outliner folders) and the look: BUILD colours, plain grey, or your own materials.</li>
+    <li>Pick your plugin and a level name, then <strong>Import</strong>. The level gets a Player Start, and every piece becomes a normal Static Mesh actor with the game's own mesh, so it collides exactly as it did in BUILD.</li>
+  </ul>
+  <p>Then dress it, add a <a href="#card">map card</a> and package it like any other map.</p>
+  <p><strong>Changed the course in BUILD since?</strong> Open the level and use <strong>Tools → Update from BUILD map</strong>. Pick a save (any save in the map's HISTORY, or an exported file) and it shows what will change: new pieces, moved or reshaped ones, deleted ones. Everything you added in the kit (lights, meshes, decals, sounds, volumes) and every material you set on a piece stays. For pieces you moved in the kit that also changed in BUILD, choose <strong>Keep yours</strong> or <strong>Take BUILD's</strong>. Pieces deleted in BUILD can be hidden in a <code>BUILD_Removed</code> folder or deleted. One <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes the whole update back.</p>
+
   <div class="ready">
     <h3>Before you publish</h3>
     <ul class="checklist">

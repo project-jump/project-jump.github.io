@@ -21,9 +21,123 @@
 </header>
 
 <!-- New releases go above this one: copy the article, change the version and the ids. -->
+<article class="release" id="v0.6.0">
+  <div class="release-head"><h2>Version 0.6.0</h2><span class="badge">Latest</span></div>
+  <p class="note">Version 0.6.0 is live. Please restart Steam if you don't see the update. Multiplayer only shows lobbies on the same version, so everyone in a group needs the update.</p>
+  <nav class="cats" aria-label="0.6.0 sections">
+    <a href="#v0.6.0-build">BUILD mode</a><a href="#v0.6.0-buildtogether">Building together</a><a href="#v0.6.0-progress">XP, levels &amp; LOCKER</a><a href="#v0.6.0-tutorial">Tutorial</a><a href="#v0.6.0-tas">TAS mode</a><a href="#v0.6.0-director">Director</a><a href="#v0.6.0-runs">Runs</a><a href="#v0.6.0-menus">Menus</a><a href="#v0.6.0-mp">Multiplayer</a><a href="#v0.6.0-view">View &amp; weapons</a><a href="#v0.6.0-maps">Custom maps</a>
+  </nav>
+
+  <h3 id="v0.6.0-build">BUILD mode</h3>
+  <ul>
+    <li>New: BUILD mode, a course editor inside the game. Open it from BUILD on the main menu, or the BUILD MODE card in PLAY</li>
+    <li>Over 40 pieces in BOUNCES, RAMPS, PLATFORMS, WALLS, TECH, ZONES and DECOR. Every bounce comes at the perfect bounce angle (72.3°), and its SLOPE shows PERFECT while it stays there</li>
+    <li>Move (W), rotate (E) and scale (R) with handles. The squares between two arrows move or scale on both axes at once, and the middle cube scales the whole piece evenly, so a bounce keeps its angle. Grid and angle snapping, world or local axes</li>
+    <li>Stairs (straight, curved and spiral) and ramps by slope, with handles to shape them</li>
+    <li>EDIT SHAPE (T): drag a piece's corners, edges and faces. CUT (C): slice a piece in two and keep either side or both</li>
+    <li>Select several pieces with Shift or Ctrl click. GROUP them, or SAVE AS PREFAB to keep your own pieces in the MINE tab</li>
+    <li>Place a START and FINISH, with routes, then TEST (F5) runs your course on the real movement and collision</li>
+    <li>MENU, NEW (Ctrl+N), OPEN, SAVE (Ctrl+S) and SAVE AS on the top bar. Up to 100 maps; an untitled map is kept as a draft until you name it. Esc backs out one step at a time</li>
+    <li>HISTORY: every kept save of a map. PIN one, BRING THIS BACK (Ctrl+Z undoes it), or OPEN AS A COPY</li>
+    <li>Backups: each map keeps its newest 20 saves, the last save of each day for 30 days, and pinned saves for 30 days. A save with under half the pieces of a recent one pins that bigger save first, so a mistake can't wipe your map</li>
+    <li>BIN: a deleted map stays there for 30 days, and RESTORE brings it back</li>
+    <li>MERGE IN: combine another copy of the same map, from this PC, a file or someone in your session. Only pieces both copies changed ask which one to keep (KEEP MINE, TAKE THEIRS, or by route)</li>
+    <li>EXPORT a map to a file (Documents\project_jump\Exported BUILD maps) to send to a friend or finish in the Map Kit</li>
+  </ul>
+
+  <h3 id="v0.6.0-buildtogether">Building together</h3>
+  <ul>
+    <li>BUILD TOGETHER opens your map as a session for up to 8 players, unsaved changes included. FRIENDS ONLY or INVITE ONLY</li>
+    <li>New players join as BUILDER or VIEWER. Builders can change everything, or only their own pieces. Viewers watch and test</li>
+    <li>Everyone's cursor, selection and test run shows in their own colour. A piece someone is moving is locked to the others, who see it move live. MADE BY shows who placed each piece</li>
+    <li>The players chip on the top bar lists everyone with their role and ping, and lets the host invite, kick (press twice) and change the session</li>
+    <li>KEEP A COPY saves the build into your own maps</li>
+    <li>If the host leaves, the best-connected builder takes over with the whole build, saved first, and the chat comes along</li>
+    <li>ASK FOR IT: the host can ask a builder to send their copy of the map and merge it in</li>
+  </ul>
+
+  <h3 id="v0.6.0-progress">XP, levels &amp; the LOCKER</h3>
+  <ul>
+    <li>New: XP and levels. Clearing a route pays 100 XP per hour of the run's time, and a new personal best pays it again</li>
+    <li>First clear of a route: 500 XP times its difficulty (medium x2.5, hard x5, insane x10). Workshop maps pay it too; the full amount needs a run of at least 10, 20, 30 or 60 minutes by difficulty, and shorter runs get a share</li>
+    <li>Top 3 on a route's Steam board: 1,000 / 600 / 300 XP, once per place, on boards with 5 or more players. Finishing the tutorial: 1,000 XP once. Time spent moving in a map: 100 XP per hour</li>
+    <li>No daily caps. Routes you cleared before this update pay their XP the first time you start the game</li>
+    <li>New: the LOCKER. Pick a model, then a skin for it, for your body, your RPG and your pistol. Your body's skin shows on your arms in first person too. Everything unlocks by levelling up</li>
+    <li>41 finishes for every model: camo, carbon, marble, chrome and more, plus animated ones like magma, plasma, circuit and nebula (marked FX). RPG skins cover the rocket too</li>
+    <li>Titles to wear next to your name, with new looks as you level. Players who tested the game early get the BETA TESTER title</li>
+    <li>LEVELS in the LOCKER shows your level, what the next levels unlock, where XP comes from and what you earned recently</li>
+    <li>Your XP is saved in a sealed file, backed up to Steam Cloud. XP earned on two PCs adds up without being counted twice</li>
+  </ul>
+
+  <h3 id="v0.6.0-tutorial">Tutorial</h3>
+  <ul>
+    <li>New: the CJ TUTORIAL, a course of stations that teaches movement, strafing, bounces, fps, the RPG and sprint, ending with a graduation run</li>
+    <li>The CJ TUTORIAL replaces the old Tutorial map, which is no longer in the game. HOME &gt; TUTORIAL and the map list both take you to the new one</li>
+    <li>A panel on the right shows each station's steps, ticked off as you go, with a looping demo you can watch full screen</li>
+    <li>The timing coach: PAUSE stops the game on each moment until you press its key, FLASH shows the key at the right time. A helped step is then done once at full speed</li>
+    <li>The RPG on a bounce is taught with the right timing and the view looking straight down</li>
+    <li>New installs no longer come with F1 / F2 / F3 fps binds: the tutorial's fps station has you bind your own. Change them later in SETTINGS &gt; BINDINGS &gt; PMOVE BINDS. Your existing binds stay as they are</li>
+  </ul>
+
+  <h3 id="v0.6.0-tas">TAS mode</h3>
+  <ul>
+    <li>New: TAS mode for tool-assisted runs, single player only. Turn it on in SETTINGS &gt; TAS. It stays on across maps and restarts until you turn it off</li>
+    <li>Pause, frame step and slow motion. TAS runs are timed by the game's own clock, so slowing down adds nothing</li>
+    <li>Auto strafe and auto fps pick the best view angle and rate together on every step. Auto fps can use any rates you choose (default 125 / 250 / 333)</li>
+    <li>Jump helpers: auto bhop, edge jump and jump at speed. Auto-RPG fires the rocket at the right moment with the view at a set angle</li>
+    <li>Ten savestate slots, and input recordings you can rerecord, seek, take over and verify</li>
+    <li>RPG resolver: record yourself hitting a bounce, then ADD RPG puts a rocket on it, timed to leave on the bounce itself</li>
+    <li>Flight path: a line showing where you'll go with the keys you hold, coloured by fps, with marks for landings, jumps, bounces and rockets</li>
+    <li>A run that uses TAS mode at any point goes on the leaderboard's TAS tab (ADVANCED &gt; TAS), never the main boards, and finishing one opens that tab. It earns no XP, and clips get a TAS tag. Bindings for everything are in BINDINGS &gt; TAS</li>
+  </ul>
+
+  <h3 id="v0.6.0-director">Director</h3>
+  <ul>
+    <li>The film HUD now shows the replayed run: its timer, fps, saves and loads, rockets and category. Things that aren't part of the run (your frame rate, chat, votes, spectators) stay out of films, and the crosshair only shows from the runner's view</li>
+    <li>WALKTHROUGH plays only the run's progress: failed attempts are cut from the preview, the timeline and the render</li>
+    <li>MP4 export works at any frame rate you set, including 240 fps at 1080p and 120 fps at 4K</li>
+    <li>The export dialog says up front when a size is too big, instead of failing at the end</li>
+    <li>MP4s go straight into Saved/Movies side by side (PNG sequences keep a folder each), and OPEN FOLDER selects the new video</li>
+    <li>Motion blur in renders looks like a real camera's (a 180° shutter), slow motion included</li>
+  </ul>
+
+  <h3 id="v0.6.0-runs">Runs</h3>
+  <ul>
+    <li>When a run picks up a tag mid-run (HAX, ELE or TAS), changes category or stops counting, a notice shows and the RUN tag box glows in the tag's colour</li>
+  </ul>
+
+  <h3 id="v0.6.0-menus">Menus</h3>
+  <ul>
+    <li>The main menu shows your jumper beside the menu: your model and skin holding the RPG or pistol (drag to rotate, scroll to zoom), with your level, PBs, records, XP bar and CUSTOMIZE</li>
+    <li>Redesigned scoreboard</li>
+    <li>Esc and EXIT go back one step instead of closing the whole menu. Leaving a replay you opened from the menu takes you back to where you were: the same page, board, route and scroll</li>
+    <li>New: CREDITS in the main menu footer, with links to the EULA and privacy policy</li>
+    <li>New: DISCORD and MAP KIT in the main menu footer. DISCORD opens the invite to the community server, MAP KIT opens the download for the latest Map Kit</li>
+  </ul>
+
+  <h3 id="v0.6.0-mp">Multiplayer</h3>
+  <ul>
+    <li>The lobby list only shows lobbies on your version. Invites and Join Game into another version are stopped with a message saying who needs to update</li>
+  </ul>
+
+  <h3 id="v0.6.0-view">View &amp; weapons</h3>
+  <ul>
+    <li>Walking up stairs and steps is smooth now: the view catches up over a tenth of a second instead of popping up each step. It's only the camera; movement doesn't change</li>
+    <li>The Deagle is now called the pistol everywhere. Your bind and weapon FOV carry over</li>
+    <li>The RPG's rocket and explosion effects now load as the map starts, so your first shot can't stall while they load</li>
+  </ul>
+
+  <h3 id="v0.6.0-maps">Custom maps</h3>
+  <ul>
+    <li>New map kit 0.6.0. Run <code>PackageMod.cmd</code> again from the new kit before publishing an update to your map</li>
+    <li>New in the kit: Tools &gt; Import BUILD map turns a map made in BUILD mode into a kit level, with a Player Start, its timer zones, routes and teleporters. Every piece uses the game's own mesh, so it collides exactly as in BUILD (<a href="index.html#buildmap">guide</a>)</li>
+    <li>Tools &gt; Update from BUILD map brings later BUILD changes into that level and keeps everything you added in the kit</li>
+    <li>BUILD's meshes and materials are in the kit, for any map to use</li>
+  </ul>
+</article>
+
 <article class="release" id="v0.5.2">
-  <div class="release-head"><h2>Version 0.5.2</h2><span class="badge">Latest</span></div>
-  <p class="note">Version 0.5.2 is live. Please restart Steam if you don't see the update.</p>
+  <div class="release-head"><h2>Version 0.5.2</h2></div>
   <nav class="cats" aria-label="0.5.2 sections">
     <a href="#v0.5.2-director">Director</a><a href="#v0.5.2-replays">Replays &amp; spectating</a><a href="#v0.5.2-boards">Leaderboards</a><a href="#v0.5.2-hud">HUD</a><a href="#v0.5.2-settings">Settings</a><a href="#v0.5.2-mp">Multiplayer</a><a href="#v0.5.2-clips">Clips</a><a href="#v0.5.2-maps">Custom maps</a>
   </nav>
