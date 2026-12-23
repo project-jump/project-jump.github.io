@@ -21,9 +21,63 @@
 </header>
 
 <!-- New releases go above this one: copy the article, change the version and the ids. -->
+<article class="release" id="v0.6.1">
+  <div class="release-head"><h2>Version 0.6.1</h2><span class="badge">Latest</span></div>
+  <p class="note">Version 0.6.1 is live. Please restart Steam if you don't see the update. Multiplayer only shows lobbies on the same version, so everyone in a group needs the update.</p>
+  <nav class="cats" aria-label="0.6.1 sections">
+    <a href="#v0.6.1-build">BUILD mode</a><a href="#v0.6.1-controls">Controls</a><a href="#v0.6.1-clips">Clips</a><a href="#v0.6.1-tas">TAS mode</a><a href="#v0.6.1-director">Director</a><a href="#v0.6.1-maps">Custom maps</a><a href="#v0.6.1-help">Help us fix</a>
+  </nav>
+
+  <h3 id="v0.6.1-build">BUILD mode</h3>
+  <ul>
+    <li>New: scale one side. With SCALE (R) picked, set SIDES to ONE on the top bar: there's an arrow at each end, and each moves only its own side. It works on groups and prefabs too. BOTH scales from the middle, as before</li>
+    <li>New: change the floor. With nothing selected, FLOOR on the right turns it off or sets its size. In a session, only the host can change it</li>
+    <li>TEST shows PRESS F5 TO RETURN TO BUILD at the bottom left</li>
+    <li>A duplicate always lands one grid step beside the original. Copies of turned or off-grid pieces used to land further away</li>
+    <li>Your BUILD maps, prefabs and TAS recordings are no longer kept in the game's install folder, so uninstalling the game doesn't delete them. The game moves them the first time you start this version</li>
+    <li>Fixed the top bar shaking at some window sizes</li>
+  </ul>
+
+  <h3 id="v0.6.1-controls">Controls</h3>
+  <ul>
+    <li>Fixed keys getting stuck in single player if you let go of them while the menu was open. A stuck load key made clicks step back through your saves instead of shooting, and a stuck sprint key stopped quick clicks from firing</li>
+  </ul>
+
+  <h3 id="v0.6.1-clips">Clips</h3>
+  <ul>
+    <li>Clips made in BUILD stay with the map you made them on, instead of showing up on all your BUILD maps. Clips from before this update still show on all of them, with a note, because they don't say which map they're from</li>
+    <li>BUILD clips can't be shared, because BUILD maps have no clips board</li>
+  </ul>
+
+  <h3 id="v0.6.1-tas">TAS mode</h3>
+  <ul>
+    <li>The flight path can look up to 60 seconds ahead (it was 5)</li>
+    <li>New: faint lines beside the flight path show where each of your other fps rates would take you if you switched now. Turn them off with Other rates on the TAS tab</li>
+    <li>Fixed the flight path disappearing and not coming back, mostly at 250 and 333 fps after standing still, loading or changing fps</li>
+    <li>A TAS recording made in BUILD only plays on the map it was made on</li>
+  </ul>
+
+  <h3 id="v0.6.1-director">Director</h3>
+  <ul>
+    <li>MP4s above 60 fps are made for editing: every frame is a keyframe and the file states its exact frame rate, so they should play smoothly in editors like Vegas Pro. The files are about 1.5 times bigger. Export again to get the fix</li>
+  </ul>
+
+  <h3 id="v0.6.1-maps">Custom maps</h3>
+  <ul>
+    <li>There's no new map kit. The 0.6.0 kit still works, and you don't need to package your map again</li>
+    <li>Tools &gt; Import BUILD map in the kit can now find the BUILD maps on your PC by itself, once you've started the game on this version</li>
+    <li>The 0.6.0 kit doesn't know about the new FLOOR setting, so a BUILD map still imports with the normal floor</li>
+  </ul>
+
+  <h3 id="v0.6.1-help">Help us fix</h3>
+  <ul>
+    <li>If shooting or switching fps sometimes does nothing, or BUILD freezes for a moment, send us your log. The game now writes down why</li>
+    <li>In Steam, right-click PROJECT_JUMP &gt; Manage &gt; Browse local files, then open project_jump\Saved\Logs. Send the files on Discord soon after it happens, because logs older than 5 days are deleted</li>
+  </ul>
+</article>
+
 <article class="release" id="v0.6.0">
-  <div class="release-head"><h2>Version 0.6.0</h2><span class="badge">Latest</span></div>
-  <p class="note">Version 0.6.0 is live. Please restart Steam if you don't see the update. Multiplayer only shows lobbies on the same version, so everyone in a group needs the update.</p>
+  <div class="release-head"><h2>Version 0.6.0</h2></div>
   <nav class="cats" aria-label="0.6.0 sections">
     <a href="#v0.6.0-build">BUILD mode</a><a href="#v0.6.0-buildtogether">Building together</a><a href="#v0.6.0-progress">XP, levels &amp; LOCKER</a><a href="#v0.6.0-tutorial">Tutorial</a><a href="#v0.6.0-tas">TAS mode</a><a href="#v0.6.0-director">Director</a><a href="#v0.6.0-runs">Runs</a><a href="#v0.6.0-menus">Menus</a><a href="#v0.6.0-mp">Multiplayer</a><a href="#v0.6.0-view">View &amp; weapons</a><a href="#v0.6.0-maps">Custom maps</a>
   </nav>
